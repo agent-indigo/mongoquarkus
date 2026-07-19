@@ -1,0 +1,4 @@
+quarkus.mongodb.hosts = 
+quarkus.mongodb.database = 
+quarkus.mongodb.credentials.username = 
+quarkus.mongodb.credentials.password = 
