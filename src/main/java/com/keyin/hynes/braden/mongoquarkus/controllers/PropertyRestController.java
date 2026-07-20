@@ -9,7 +9,6 @@ public final class PropertyRestController {
   @Inject
   private final PropertyRepository propertyRepository = new PropertyRepository();
   @GET
-  @Path("/")
   public Response getAll() {
     return Response.ok(propertyRepository.findAll().list()).build();
   }
