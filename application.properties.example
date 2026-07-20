@@ -1,4 +1,2 @@
-quarkus.mongodb.hosts = 
+quarkus.mongodb.connection-string = 
 quarkus.mongodb.database = 
-quarkus.mongodb.credentials.username = 
-quarkus.mongodb.credentials.password = 
