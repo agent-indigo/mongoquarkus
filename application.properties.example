@@ -1,1 +1,1 @@
-quarkus.mongodb.connection-string = mongodb+srv://<username>:<password>@cluster<cluster_no>.<server>.mongodb.net/<database>?retryWrites=true&w=majority
+quarkus.mongodb.connection-string = mongodb+srv://<username>:<password>@<cluster>.<server>.mongodb.net/<database>?retryWrites=true&w=majority
