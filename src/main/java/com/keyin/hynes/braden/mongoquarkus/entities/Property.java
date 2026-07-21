@@ -1,23 +1,21 @@
 package com.keyin.hynes.braden.mongoquarkus.entities;
 import java.util.Set;
 import org.bson.types.ObjectId;
+import com.keyin.hynes.braden.mongoquarkus.abstracts.EntityBase;
 import com.keyin.hynes.braden.mongoquarkus.fields.PropertyContact;
 import com.keyin.hynes.braden.mongoquarkus.fields.PropertyLocation;
 import com.keyin.hynes.braden.mongoquarkus.fields.PropertyRates;
-import io.quarkus.mongodb.panache.PanacheMongoEntity;
 import io.quarkus.mongodb.panache.common.MongoEntity;
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
-@AllArgsConstructor
 @Data
 @EqualsAndHashCode(callSuper = true)
 @MongoEntity(collection = "properties")
 @NoArgsConstructor
 @ToString(callSuper = true)
-public final class Property extends PanacheMongoEntity {
+public final class Property extends EntityBase {
   private ObjectId owner;
   private String name;
   private String type;

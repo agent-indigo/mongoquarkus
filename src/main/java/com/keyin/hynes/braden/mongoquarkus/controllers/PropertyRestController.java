@@ -32,7 +32,7 @@ public final class PropertyRestController {
     @Context UriInfo uriInfo
   ) {
     propertyRepository.persist(property);
-    return Response.created(uriInfo.getAbsolutePathBuilder().path(property.id.toString()).build()).entity(property).build();
+    return Response.created(uriInfo.getAbsolutePathBuilder().path(property.getId().toString()).build()).entity(property).build();
   }
   @PATCH
   @Path("/{id}")
