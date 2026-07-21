@@ -1,4 +1,5 @@
 package com.keyin.hynes.braden.mongoquarkus.controllers;
+import java.util.List;
 import org.bson.types.ObjectId;
 import com.keyin.hynes.braden.mongoquarkus.entities.Property;
 import com.keyin.hynes.braden.mongoquarkus.repositories.PropertyRepository;
@@ -9,34 +10,31 @@ import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
-import jakarta.ws.rs.core.Context;
-import jakarta.ws.rs.core.Response;
-import jakarta.ws.rs.core.UriInfo;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
 @Path("/properties")
+@Produces(MediaType.APPLICATION_JSON)
 public final class PropertyRestController {
   @Inject
   private final PropertyRepository propertyRepository = new PropertyRepository();
   private Property target;
   @GET
-  public Response getAll() {
-    return Response.ok(propertyRepository.findAll().list()).build();
+  public List<Property> getAll() {
+    return propertyRepository.findAll().list();
   }
   @GET
   @Path("/{id}")
-  public Response getOne(@PathParam("id") final ObjectId id) {
-    return Response.ok(propertyRepository.findById(id)).build();
+  public Property getOne(@PathParam("id") final ObjectId id) {
+    return propertyRepository.findById(id);
   }
   @POST
-  public Response add(
-    Property property,
-    @Context UriInfo uriInfo
-  ) {
+  public Property add(Property property) {
     propertyRepository.persist(property);
-    return Response.created(uriInfo.getAbsolutePathBuilder().path(property.getId().toString()).build()).entity(property).build();
+    return property;
   }
   @PATCH
   @Path("/{id}")
-  public Response edit(
+  public Property edit(
     @PathParam("id") final ObjectId id,
     final Property changes
   ) {
@@ -63,11 +61,11 @@ public final class PropertyRestController {
     if (changes.getImageIds() != null) target.setImageIds(changes.getImageIds());
     if (changes.getIs_featured() != null) target.setIs_featured(changes.getIs_featured());
     propertyRepository.update(target);
-    return Response.ok(target).build();
+    return target;
   }
   @DELETE
   @Path("/{id}")
-  public Response delete(@PathParam("id") final ObjectId id) {
-    return propertyRepository.deleteById(id) ? Response.noContent().build() : Response.serverError().build();
+  public Boolean delete(@PathParam("id") final ObjectId id) {
+    return propertyRepository.deleteById(id);
   }
 }
