@@ -37,6 +37,7 @@ public final class Property extends EntityBase {
   private Integer square_feet;
   @NonNull
   private Set<String> amenities;
+  @NonNull
   private PropertyRates rates;
   @NonNull
   private PropertyContact seller_info;
