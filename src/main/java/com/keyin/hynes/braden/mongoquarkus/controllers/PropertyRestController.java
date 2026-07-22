@@ -2,6 +2,7 @@ package com.keyin.hynes.braden.mongoquarkus.controllers;
 import java.util.List;
 import org.bson.types.ObjectId;
 import com.keyin.hynes.braden.mongoquarkus.entities.Property;
+import com.keyin.hynes.braden.mongoquarkus.interfaces.RestCrud;
 import com.keyin.hynes.braden.mongoquarkus.repositories.PropertyRepository;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.DELETE;
@@ -14,24 +15,28 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 @Path("/properties")
 @Produces(MediaType.APPLICATION_JSON)
-public final class PropertyRestController {
+public final class PropertyRestController implements RestCrud<Property, ObjectId> {
   @Inject
   private final PropertyRepository propertyRepository = new PropertyRepository();
   private Property target;
   @GET
+  @Override
   public List<Property> getAll() {
     return propertyRepository.findAll().list();
   }
   @GET
+  @Override
   @Path("/{id}")
   public Property getOne(@PathParam("id") final ObjectId id) {
     return propertyRepository.findById(id);
   }
+  @Override
   @POST
-  public Property add(Property property) {
-    propertyRepository.persist(property);
-    return property;
+  public Property add(Property post) {
+    propertyRepository.persist(post);
+    return post;
   }
+  @Override
   @PATCH
   @Path("/{id}")
   public Property edit(
@@ -63,6 +68,7 @@ public final class PropertyRestController {
     return target;
   }
   @DELETE
+  @Override
   @Path("/{id}")
   public Boolean delete(@PathParam("id") final ObjectId id) {
     return propertyRepository.deleteById(id);
