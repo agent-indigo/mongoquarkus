@@ -15,7 +15,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 @Path("/properties")
 @Produces(MediaType.APPLICATION_JSON)
-public final class PropertyRestController implements RestCrud<Property, ObjectId> {
+public final class PropertyRestController implements RestCrud<Property> {
   @Inject
   private final PropertyRepository propertyRepository = new PropertyRepository();
   private Property target;

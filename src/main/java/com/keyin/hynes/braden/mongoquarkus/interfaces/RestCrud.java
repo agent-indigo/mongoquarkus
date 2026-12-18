@@ -1,12 +1,13 @@
 package com.keyin.hynes.braden.mongoquarkus.interfaces;
 import java.util.List;
-public interface RestCrud<Entity, Id> {
+import org.bson.types.ObjectId;
+public interface RestCrud<Entity> {
   List<Entity> getAll();
-  Entity getOne(final Id id);
+  Entity getOne(final ObjectId id);
   Entity add(final Entity entity);
   Entity edit(
-    final Id id,
+    final ObjectId id,
     final Entity changes
   );
-  Boolean delete(final Id id);
+  Boolean delete(final ObjectId id);
 }
